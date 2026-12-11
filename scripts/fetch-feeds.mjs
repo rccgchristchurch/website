@@ -239,3 +239,21 @@ mkdirSync(dirname(OUT), { recursive: true });
 writeFileSync(OUT, JSON.stringify(data, null, 2));
 console.log(`wrote ${OUT}`);
 console.log(`live: ${data.youtube.live.isLive}  sunday: ${data.youtube.sunday?.title}  midweek: ${data.youtube.midweek?.title}  events: ${data.calendar.events.length}`);
+
+// Keep the Supabase project awake: the free plan pauses a project after a week with no
+// activity. One tiny public read each run counts as activity. Never fails the build.
+async function keepSupabaseAwake() {
+  const sb = CFG.supabase || {};
+  if (!sb.url || !sb.anonKey) return;
+  try {
+    const r = await fetch(sb.url.replace(/\/$/, '') + '/rest/v1/serving_units?select=name&limit=1', {
+      headers: { apikey: sb.anonKey, Authorization: 'Bearer ' + sb.anonKey },
+      signal: AbortSignal.timeout(20000)
+    });
+    console.log(`supabase keep-awake: ${r.status}`);
+    if (!r.ok) console.warn('supabase keep-awake: the project did not answer normally; check the Supabase dashboard (it may be paused).');
+  } catch (e) {
+    console.warn(`supabase keep-awake failed: ${e.message}`);
+  }
+}
+await keepSupabaseAwake();

@@ -29,9 +29,11 @@ jobs:
           node-version: 22
       - name: Fetch YouTube and calendar feeds
         run: node scripts/fetch-feeds.mjs
+      - name: Build the finished pages (prototype kept at prototype.html)
+        run: node scripts/build-site.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: dist
       - id: deployment
         uses: actions/deploy-pages@v4

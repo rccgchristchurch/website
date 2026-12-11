@@ -49,7 +49,7 @@
   </div>
   <div style="border-top:2px solid #403486;padding:20px clamp(20px,4.4cqw,64px);display:flex;flex-wrap:wrap;gap:8px 32px;justify-content:space-between;font-size:14px;color:#E4E4EF">
     <span>A parish of The Redeemed Christian Church of God</span>
-    <span>© 2026 RCCG Christ Church Edmonton · <a href="#privacy" onClick="{{ goPrivacy }}" style="color:#E4E4EF" style-hover="color:#EF8C34">Privacy</a></span>
+    <span>© 2026 RCCG Christ Church Edmonton · <a href="{{ privacyHref }}" onClick="{{ goPrivacy }}" style="color:#E4E4EF" style-hover="color:#EF8C34">Privacy</a></span>
   </div>
 </footer>
 </x-dc>
@@ -58,7 +58,8 @@ class Component extends DCLogic {
   go(page) { return (e) => { if (e && e.preventDefault) e.preventDefault(); if (this.props.nav) this.props.nav(page); }; }
   renderVals() {
     const defs = [['visit','Plan Your Visit'],['watch','Watch Online'],['give','Give'],['prayer','Prayer Request'],['events','Events'],['fellowships','House Fellowships'],['accessibility','Accessibility'],['consent','Photo and streaming notice'],['search','Search']];
-    return { ministryLine: !!this.props.ministryLine, links: defs.map(([k,l]) => ({ href: '#'+k, label: l, go: this.go(k) })), goPrivacy: this.go('privacy') };
+    const site = window.CCE_SITE, lk = (k) => site ? k + '/' : '#' + k;
+    return { ministryLine: !!this.props.ministryLine, privacyHref: lk('privacy'), links: defs.map(([k,l]) => ({ href: lk(k), label: l, go: this.go(k) })), goPrivacy: this.go('privacy') };
   }
 }
 </script>

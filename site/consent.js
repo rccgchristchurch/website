@@ -34,7 +34,8 @@
   }
   bar.querySelector('.all').addEventListener('click', function () { choose('all'); });
   bar.querySelector('.ess').addEventListener('click', function () { choose('essential'); });
-  bar.querySelector('[data-privacy]').addEventListener('click', function (e) {
+  if (window.CCE_SITE) bar.querySelector('[data-privacy]').setAttribute('href', 'privacy/');
+  else bar.querySelector('[data-privacy]').addEventListener('click', function (e) {
     e.preventDefault();
     try { localStorage.setItem('cce.page', 'privacy'); } catch (err) {}
     location.reload();

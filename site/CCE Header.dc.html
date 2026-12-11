@@ -13,14 +13,14 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Source+Sans+3:wght@300;400;600&display=swap">
 </helmet>
 <header style="background:#042F48;color:#F5F2EC;font-family:'Source Sans 3',system-ui;border-bottom:2px solid #403486;position:relative;z-index:30">
-  <a href="#main" style="position:absolute;left:-9999px;top:0;background:#EF8C34;color:#042F48;padding:8px 12px;font:700 14px Montserrat,system-ui;z-index:50" style-focus="left:8px;top:8px">Skip to content</a>
-  <sc-if value="{{ mobile }}" hint-placeholder-val="{{ false }}">
+  <a href="{{ here }}#main" style="position:absolute;left:-9999px;top:0;background:#EF8C34;color:#042F48;padding:8px 12px;font:700 14px Montserrat,system-ui;z-index:50" style-focus="left:8px;top:8px">Skip to content</a>
+  <sc-if value="{{ showMobile }}" hint-placeholder-val="{{ false }}"><div class="cce-hm" style="display:contents">
     <div style="display:flex;align-items:center;justify-content:space-between;height:64px;padding:0 16px">
-      <a href="#home" onClick="{{ goHome }}" aria-label="Christ Church Edmonton home" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#F5F2EC">
+      <a href="{{ lk.home }}" onClick="{{ goHome }}" aria-label="Christ Church Edmonton home" style="display:flex;align-items:center;gap:8px;text-decoration:none;color:#F5F2EC">
         <img src="assets/logos/gracepoint/gracepoint-white-text.png" alt="RCCG Christ Church Edmonton" style="height:40px;width:auto;display:block">
       </a>
       <div style="display:flex;align-items:center;gap:8px">
-        <a href="#give" onClick="{{ goGive }}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#EF8C34;color:#042F48;border-radius:4px;font:700 13px/1 Montserrat,system-ui;text-decoration:none" style-hover="background:#403486;color:#F5F2EC" style-focus="outline:2px solid #EF8C34;outline-offset:2px">Give</a>
+        <a href="{{ lk.give }}" onClick="{{ goGive }}" style="display:inline-flex;align-items:center;min-height:44px;padding:0 16px;background:#EF8C34;color:#042F48;border-radius:4px;font:700 13px/1 Montserrat,system-ui;text-decoration:none" style-hover="background:#403486;color:#F5F2EC" style-focus="outline:2px solid #EF8C34;outline-offset:2px">Give</a>
         <button type="button" onClick="{{ toggle }}" aria-label="Open menu" aria-expanded="{{ open }}" style="width:44px;height:44px;display:grid;place-items:center;background:transparent;border:2px solid #7373B5;border-radius:4px;color:#F5F2EC;cursor:pointer" style-focus="outline:2px solid #EF8C34;outline-offset:2px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"></line><line x1="4" x2="20" y1="6" y2="6"></line><line x1="4" x2="20" y1="18" y2="18"></line></svg></button>
       </div>
     </div>
@@ -33,17 +33,17 @@
           </sc-for>
         </nav>
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:16px;border-top:2px solid #403486">
-          <a href="#visit" onClick="{{ goVisit }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;background:#EF8C34;color:#042F48;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Plan Your Visit</a>
-          <a href="#watch" onClick="{{ goWatch }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Watch Online</a>
-          <a href="#give" onClick="{{ goGive }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Give</a>
-          <a href="#prayer" onClick="{{ goPrayer }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Prayer Request</a>
+          <a href="{{ lk.visit }}" onClick="{{ goVisit }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;background:#EF8C34;color:#042F48;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Plan Your Visit</a>
+          <a href="{{ lk.watch }}" onClick="{{ goWatch }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Watch Online</a>
+          <a href="{{ lk.give }}" onClick="{{ goGive }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Give</a>
+          <a href="{{ lk.prayer }}" onClick="{{ goPrayer }}" style="display:flex;align-items:center;min-height:48px;padding:0 14px;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px Montserrat,system-ui;text-decoration:none">Prayer Request</a>
         </div>
       </div>
     </sc-if>
-  </sc-if>
-  <sc-if value="{{ notMobile }}" hint-placeholder-val="{{ true }}">
+  </div></sc-if>
+  <sc-if value="{{ showDesktop }}" hint-placeholder-val="{{ true }}"><div class="cce-hd" style="display:contents">
     <div style="display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;height:88px;padding:0 48px">
-      <a href="#home" onClick="{{ goHome }}" aria-label="Christ Church Edmonton home" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F5F2EC">
+      <a href="{{ lk.home }}" onClick="{{ goHome }}" aria-label="Christ Church Edmonton home" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:#F5F2EC">
         <img src="assets/logos/gracepoint/gracepoint-white-text.png" alt="RCCG Christ Church Edmonton" style="height:56px;width:auto;display:block">
       </a>
       <nav aria-label="Primary" style="display:flex;gap:2px;justify-self:start">
@@ -52,11 +52,11 @@
         </sc-for>
       </nav>
       <div style="display:flex;gap:12px">
-        <a href="#visit" onClick="{{ goVisit }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:transparent;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px/1 Montserrat,system-ui;text-decoration:none" style-hover="background:#403486;border-color:#403486" style-focus="outline:2px solid #EF8C34;outline-offset:2px">Plan Your Visit</a>
-        <a href="#give" onClick="{{ goGive }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#EF8C34;color:#042F48;border:2px solid #EF8C34;border-radius:4px;font:700 14px/1 Montserrat,system-ui;text-decoration:none" style-hover="background:#403486;border-color:#403486;color:#F5F2EC" style-focus="outline:2px solid #EF8C34;outline-offset:2px">Give</a>
+        <a href="{{ lk.visit }}" onClick="{{ goVisit }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:transparent;color:#F5F2EC;border:2px solid #F5F2EC;border-radius:4px;font:700 14px/1 Montserrat,system-ui;text-decoration:none" style-hover="background:#403486;border-color:#403486" style-focus="outline:2px solid #EF8C34;outline-offset:2px">Plan Your Visit</a>
+        <a href="{{ lk.give }}" onClick="{{ goGive }}" style="display:inline-flex;align-items:center;min-height:48px;padding:0 20px;background:#EF8C34;color:#042F48;border:2px solid #EF8C34;border-radius:4px;font:700 14px/1 Montserrat,system-ui;text-decoration:none" style-hover="background:#403486;border-color:#403486;color:#F5F2EC" style-focus="outline:2px solid #EF8C34;outline-offset:2px">Give</a>
       </div>
     </div>
-  </sc-if>
+  </div></sc-if>
 </header>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:90},&quot;mobile&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:false,&quot;tsType&quot;:&quot;boolean&quot;},&quot;page&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;home&quot;,&quot;tsType&quot;:&quot;string&quot;},&quot;nav&quot;:{&quot;editor&quot;:null,&quot;default&quot;:null,&quot;tsType&quot;:&quot;(page: string) =&gt; void&quot;}}">
@@ -66,11 +66,15 @@ class Component extends DCLogic {
   go(page) { return (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ open: false }); if (this.props.nav) this.props.nav(page); }; }
   renderVals() {
     const mobile = !!this.props.mobile;
+    // Built site: both menus are rendered and CSS shows the right one for the screen width.
+    const site = window.CCE_SITE, responsive = !!site;
+    const lk = {}; ['home','visit','about','worship','ministries','events','watch','give','connect','search','prayer'].forEach(k => { lk[k] = site ? (k === 'home' ? './' : k + '/') : '#' + k; });
     const page = this.props.page || 'home';
     const sections = { home: ['home'], visit: ['visit'], about: ['about','story','values','priorities'], worship: ['worship','fellowships'], ministries: ['ministries','genesis','discovery','lighthouse','men','units'], events: ['events','event'], watch: ['watch'], give: ['give'], connect: ['connect','prayer','membership','business'], search: ['search'] };
     const defs = [['home','HOME'],['visit',"I'M NEW"],['about','ABOUT'],['worship','WORSHIP'],['ministries','MINISTRIES'],['events','EVENTS'],['watch','MEDIA'],['give','GIVE'],['connect','CONNECT'],['search','SEARCH']];
-    const items = defs.map(([k, label]) => { const cur = (sections[k] || []).includes(page); return { label, href: '#' + k, go: this.go(k), current: cur ? 'page' : undefined, border: cur ? '#EF8C34' : 'transparent' }; });
-    return { mobile, notMobile: !mobile, open: this.state.open, items,
+    const items = defs.map(([k, label]) => { const cur = (sections[k] || []).includes(page); return { label, href: lk[k], go: this.go(k), current: cur ? 'page' : undefined, border: cur ? '#EF8C34' : 'transparent' }; });
+    return { mobile, notMobile: !mobile, showMobile: responsive || mobile, showDesktop: responsive || !mobile, lk,
+      here: site ? ((this.props.page || 'home') === 'home' ? './' : this.props.page + '/') : '', open: this.state.open, items,
       toggle: () => this.setState(s => ({ open: !s.open })),
       goHome: this.go('home'), goGive: this.go('give'), goVisit: this.go('visit'), goWatch: this.go('watch'), goPrayer: this.go('prayer') };
   }

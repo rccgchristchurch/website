@@ -19,6 +19,40 @@
     }).catch(function () { return { ok: false, message: 'We could not reach the server. Check your connection and try again.' }; });
   }
 
+  // Spam trap: every form gets a hidden field that people never see but form-filling bots do,
+  // and we note when someone first touches a form. trap(form) is true for a filled trap field
+  // or a send less than 2 seconds after first touching a form on this page view; the caller then shows
+  // "thank you" and saves nothing. The page rebuilds forms when its state changes, so the clock is kept
+  // for the page, and it never restarts, so fixing a validation message and resending is never blocked.
+  var loadedAt = Date.now();
+  var touchedAt = 0;
+  function arm(form) {
+    if (form.hasAttribute('data-cce-armed')) return;
+    form.setAttribute('data-cce-armed', '');
+    if (form.querySelector('input[name=cce_website]')) return;
+    var box = document.createElement('div');
+    box.setAttribute('aria-hidden', 'true');
+    box.style.cssText = 'position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden';
+    box.innerHTML = '<input type="text" name="cce_website" tabindex="-1" autocomplete="off" aria-label="Leave this empty">';
+    form.appendChild(box);
+  }
+  var armQueued = false;
+  new MutationObserver(function () {
+    if (armQueued) return;
+    armQueued = true;
+    requestAnimationFrame(function () {
+      armQueued = false;
+      document.querySelectorAll('form:not([data-cce-armed])').forEach(arm);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('focusin', function (e) {
+    if (!touchedAt && e.target && e.target.closest && e.target.closest('form')) touchedAt = Date.now();
+  });
+  function trap(form) {
+    var pot = form && form.querySelector('input[name=cce_website]');
+    return !!(pot && pot.value) || Date.now() - (touchedAt || loadedAt) < 2000;
+  }
+
   function textOf(label) {
     var t = '';
     label.childNodes.forEach(function (n) { if (n.nodeType === 3) t += n.textContent; });
@@ -52,8 +86,10 @@
     var name = (first ? (first + ' ' + last).trim() : '') ||
       pick(answers, function (k) { return k === 'name' || k.indexOf("parent") === 0; }) ||
       pick(answers, function (k) { return k.indexOf('name') !== -1 && k.indexOf('child') === -1; });
-    var email = pick(answers, function (k) { return k.indexOf('email') === 0; });
+    var email = pick(answers, function (k) { return k.indexOf('email') === 0 && k !== 'email or phone'; });
     var phone = pick(answers, function (k) { return k.indexOf('phone') === 0; });
+    var either = pick(answers, function (k) { return k === 'email or phone'; });
+    if (either.indexOf('@') !== -1) email = email || either; else if (either) phone = phone || either;
 
     if (!Object.keys(answers).length) return Promise.resolve({ ok: false, message: 'Please fill in the form first.' });
     if (email && !EMAIL_RE.test(email)) return Promise.resolve({ ok: false, message: 'Please check the email address.' });
@@ -110,5 +146,5 @@
     });
   }
 
-  window.CCE_FORMS = { readForm: readForm, submitForm: submitForm, business: business, newsletter: newsletter };
+  window.CCE_FORMS = { trap: trap, readForm: readForm, submitForm: submitForm, business: business, newsletter: newsletter };
 })();

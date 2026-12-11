@@ -1,0 +1,40 @@
+name: Uptime check
+
+# Every hour: is the website up, is the hourly refresh still running, and is the database awake?
+# A failed run makes GitHub send an email (to the account that last changed the schedule below).
+on:
+  schedule:
+    - cron: '45 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check website, hourly refresh and database
+        run: |
+          SITE=https://rccgchristchurch.github.io/website
+          SB_URL=$(grep -o "url: '[^']*supabase.co'" site/site-config.js | cut -d"'" -f2)
+          SB_KEY=$(grep -o "anonKey: '[^']*'" site/site-config.js | cut -d"'" -f2)
+          fail=0
+
+          code=$(curl -s -o page.html -w '%{http_code}' --max-time 30 "$SITE/")
+          if [ "$code" = 200 ] && grep -q 'Christ Church' page.html; then echo "Website: OK"
+          else echo "::error::Website is down or wrong (HTTP $code)"; fail=1; fi
+
+          made=$(curl -s --max-time 30 "$SITE/data/feeds.json" | grep -o '"generatedAt": *"[^"]*"' | cut -d'"' -f4)
+          age=$(( ( $(date +%s) - $(date -d "${made:-1970-01-01}" +%s) ) / 3600 ))
+          if [ "$age" -le 3 ]; then echo "Hourly refresh: OK (${age}h old)"
+          else echo "::error::Videos and events have not refreshed for ${age} hours; check the Deploy workflow"; fail=1; fi
+
+          code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: $SB_KEY" -H "Authorization: Bearer $SB_KEY" \
+            "$SB_URL/rest/v1/serving_units?select=name&limit=1")
+          if [ "$code" = 200 ]; then echo "Database: OK"
+          else echo "::error::Supabase did not answer (HTTP $code); it may be paused - restore it from the Supabase dashboard"; fail=1; fi
+
+          exit $fail

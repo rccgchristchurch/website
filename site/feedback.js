@@ -65,6 +65,7 @@
       <label>Your name<input name="name" autocomplete="name" required><span class="cce-fb-hint">Only used to reach you if your feedback needs clarifying.</span></label>
       <label>Department / ministry<input name="department" placeholder="e.g. Media, Genesis, Welcome"></label>
       <label>What should change?<textarea name="message" required placeholder="What works, what is missing, what is wrong"></textarea></label>
+      <div aria-hidden="true" style="position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden"><input type="text" name="cce_website" tabindex="-1" autocomplete="off" aria-label="Leave this empty"></div>
       <button class="cce-fb-send" type="submit">Send feedback</button>
     </form>
     <div class="cce-fb-done"></div>
@@ -138,8 +139,13 @@
     });
   }
 
+  // Spam trap: a hidden field bots fill in, and at least 2 seconds between opening the panel and sending.
+  let openedAt = Date.now();
+  btn.addEventListener('click', () => { openedAt = Date.now(); });
+
   form.addEventListener('submit', (e) => {
     e.preventDefault();
+    if (form.cce_website.value || Date.now() - openedAt < 2000) { showDone('<strong>Thank you.</strong> Your feedback has been saved for the project team.'); return; }
     const data = {
       page: pageEl.value + (pageEl.value === 'Whole site' ? '' : ' (' + currentViewport() + ')'),
       name: form.name.value.trim(),
